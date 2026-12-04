@@ -40,6 +40,8 @@ int _printf(const char *format, ...)
 			}
 
 		}
+
+		/* add more if statements for other specific within this while loop*/
 		else
 		{
 			write(1, &format[i], 1);
