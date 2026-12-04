@@ -1,0 +1,53 @@
+#include "main.h"
+
+int _printf(const char *format, ...)
+{
+	va_list args;
+	int n;
+	int i;
+	int j;
+
+	char *str;
+
+	i = 0;
+	n = 0;
+
+	if (format == NULL)
+		return (-1);
+
+	va_start(args, format);
+
+	while (format[i] != '\0')
+	{
+		if (format[i] == '%')
+		{
+			if (format[i + 1] == 's')
+			{
+				str = va_arg(args, char *);
+
+				if (str == NULL)
+					str = "(null)";
+
+				j = 0;
+
+				while (str[j] != '\0')
+				{
+					write(1, &str[j], 1);
+					j++;
+					n++;
+				}
+				i++;
+			}
+
+		}
+		else
+		{
+			write(1, &format[i], 1);
+			n++;
+		}
+		i++;
+	}
+	va_end(args);
+
+	return (n);
+}
