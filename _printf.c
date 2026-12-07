@@ -6,7 +6,6 @@
  *
  * Return: int n amount of char printed
  */
-
 int _printf(const char *format, ...)
 {
 	va_list args;
