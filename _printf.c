@@ -8,7 +8,7 @@ int _printf(const char *format, ...)
 	int j;
 
 	char *str;
-
+	double f;
 	i = 0;
 	n = 0;
 
@@ -38,10 +38,14 @@ int _printf(const char *format, ...)
 				}
 				i++;
 			}
-
+			if (format[i + 1] == 'f')
+			{
+				f = va_arg(args, double);
+				n += print_float(f);
+				i++;
+			}
+			/* add more if statements for other specifiers within this while loop*/
 		}
-
-		/* add more if statements for other specific within this while loop*/
 		else
 		{
 			write(1, &format[i], 1);
