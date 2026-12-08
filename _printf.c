@@ -57,6 +57,8 @@ int _printf(const char *format, ...)
 				n++;
 				i++;
 			}
+			else if (format[i + 1] == '\0')
+				break;
 		}
 		else
 		{
