@@ -54,7 +54,6 @@ int _printf(const char *format, ...)
 			}
 			else if (format[i + 1] == '%')
 			{
-				c = va_arg(args, int);
 				write(1, "%", 1);
 				n++;
 				i++;
@@ -70,3 +69,4 @@ int _printf(const char *format, ...)
 
 	return (n);
 }
+
