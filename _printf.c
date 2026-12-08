@@ -58,8 +58,12 @@ int _printf(const char *format, ...)
 				i++;
 			}
 			else if (format[i + 1] == '\0')
-			{
 				return (-1);
+
+			else
+			{
+				write(1, "%", 1);
+				n++;
 			}
 		}
 		else
