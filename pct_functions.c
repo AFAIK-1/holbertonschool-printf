@@ -17,34 +17,33 @@ int write_digit(int x)
 
 int int_to_c(int x)
 {
-	int n, divisor, digit;
+    unsigned int ux, divisor = 1, digit;
+    int n = 0;
 
-	n = 0;
-	divisor = 1;
-	digit = 0;
+    if (x == 0)
+    {
+        write_digit(0);
+        return (1);
+    }
 
-	if (x == 0)
-	{
-		write_digit(x);
-		return (n + 1);
-	}
+    if (x < 0)
+    {
+        write(1, "-", 1);
+        n++;
+        ux = -(unsigned int)x;   /* well-defined, handles INT_MIN */
+    }
+    else
+        ux = (unsigned int)x;
 
-	if (x < 0)
-	{
-		write(1, "-", 1);
-		x = -x;
-		n++;
-	}
-	
-	while ((divisor * 10) <= x)
-		divisor *= 10;
+    while (divisor <= ux / 10)   /* no overflow */
+        divisor *= 10;
 
-	while (divisor > 0)
-	{
-		digit = (x / divisor) % 10;
-		write_digit(digit);
-		divisor /= 10;
-		n++;
-	}
-	return (n);
+    while (divisor > 0)
+    {
+        digit = (ux / divisor) % 10;
+        write_digit(digit);
+        divisor /= 10;
+        n++;
+    }
+    return (n);
 }
