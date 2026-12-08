@@ -57,11 +57,11 @@ int _printf(const char *format, ...)
 				n++;
 				i++;
 			}
-		}
-		else
-		{
-			write(1, &format[i], 1);
-			n++;
+			else
+			{
+				write(1, &format[i], 1);
+				n++;
+			}
 		}
 	}
 	va_end(args);
