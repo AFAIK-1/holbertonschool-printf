@@ -69,4 +69,4 @@ int _printf(const char *format, ...)
 
 	return (n);
 }
-git restore --source main -- _printf.c
+
