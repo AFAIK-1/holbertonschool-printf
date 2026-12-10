@@ -48,6 +48,12 @@ int _printf(const char *format, ...)
 					break;
 				}
 			}
+
+			if (specifiers[j].specifier == NULL)
+			{
+				write(1, "%", 1);
+				n++;
+			}
 		}
 		else
 		{
