@@ -8,14 +8,16 @@
 
 typedef struct percent
 {
-	char *spec;
-	int (*f)(int c);
+	char *specifier;
+	int (*f)(va_list *args);
 
 } percent_t;
 
 int _printf(const char *format, ...);
-int write_digit(int x);
-int pct_c(char c);
-int int_to_c(int x);
+int print_char(va_list *args);
+int print_string(va_list *args);
+void write_digit(int x);
+int print_digit(va_list *args);
+int print_percent(void);
 
 #endif

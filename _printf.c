@@ -8,13 +8,21 @@
  */
 int _printf(const char *format, ...)
 {
+	percent_t specifiers[] = {
+		{"c", print_char},
+		{"s", print_string},
+		{"d", print_digit},
+		{"i", print_digit},
+		{NULL, NULL}
+	};
+
 	va_list args;
-	int c, i, n, j, num;
-	char *str;
+	unsigned int i, j;
+	int n;
 
 	n = 0;
-	num = 0;
 
+	/*printf(NULL) in C standard is undefined behaviour*/
 	if (format == NULL)
 		return (-1);
 
@@ -24,46 +32,21 @@ int _printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			if (format[i + 1] == 'c')
+			if (format[i+ 1] == '%')
 			{
-				c = va_arg(args, int);
-				write(1, &c, 1);
-				n++;
+				n += print_percent();
 				i++;
+				continue;
 			}
-			else if (format[i + 1] == 's')
+
+			for (j = 0; specifiers[j].specifier != NULL; j++)
 			{
-				str = va_arg(args, char *);
-
-				if (str == NULL)
-					str = "(null)";
-
-				for (j = 0; str[j] != '\0'; j++, n++)
-					write(1, &str[j], 1);
-
-				i++;
-
-			}
-			else if (format[i + 1] == 'd' || format[i + 1] == 'i')
-			{
-				num = va_arg(args, int);
-
-				n += int_to_c(num);
-				i++;
-			}
-			else if (format[i + 1] == '%')
-			{
-				write(1, "%", 1);
-				n++;
-				i++;
-			}
-			else if (format[i + 1] == '\0')
-				return (-1);
-
-			else
-			{
-				write(1, "%", 1);
-				n++;
+				if (format[i + 1] == specifiers[j].specifier[0])
+				{
+					n += specifiers[j].f(&args);
+					i++;
+					break;
+				}
 			}
 		}
 		else
