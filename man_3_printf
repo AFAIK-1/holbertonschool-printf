@@ -1,0 +1,53 @@
+.TH _PRINTF 3 "11 December 2026" "version 1.0" "Library Functions"
+.SH NAME
+_printf \- prints out a converted and formatted output
+.SH SYNOPSISi
+.B #include "main.h"
+.PPi
+.BI "int _printf(const char *" format ", ...);"
+.SH DESCRIPTION
+The
+.B _printf()
+function produces output according to a format string and writes the result to the standard output.
+.PP
+It is a simplified reimplementation of the C library printf(3) function, with a subset of conversion specifiers.
+.PP
+The format string consists of ordinary characters and conversion specifiers.
+Ordinary characters are copied verbatim to standard output, while conversion specifiers determine how additional arguments are converted and displayed.
+.PP
+Each conversion specification begins with the percentage character (%) and ends with a conversion specifier; the characters in between (here, none beyond the specifier itself) determines how the next variadic argument is formatted and emitted.
+.SH CONVERSION SPECIFIERS
+.TP
+.B %c
+Prints a single character by converting an int argument to an unsigned char.
+.TP
+.B %s
+Prints a string. A pointer to an array of character type is expected. Characters from the array are written up to (but not including) a terminating null byte ('\0'). The array of character type must contain a terminating null byte.
+.TP
+.B %d, %i
+Prints a signed decimal integer. Each digit from the int argument is converted to an unsigned char and written out individually until the units place.
+.TP
+.B %%
+Prints a literal percentage character. No argument is expected and/or converted.
+.SH RETURN VALUE
+On success, the function returns the number of characters printed.
+.PP
+On failure and when format string is NULL, the function returns -1.
+.SH EXAMPLES
+.nf
+_printf("Hello, Holberton!\n");
+Output: Hello, Holberton!
+
+_printf("Run it's %s!\n", "Jonathan");
+Output: Run it's Jonathan!
+
+_printf("Project Score: %d%%\n", 67);
+Output: Project Score: 67%
+
+.fi
+.SH AUTHORS
+Angelo Gio Cerio & Taylor Tran from Holberton School AU
+.SH SEE ALSO
+.BR printf(3)
+.BR write(2)
+.BR stdarg(3)
