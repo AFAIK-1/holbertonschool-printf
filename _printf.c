@@ -32,6 +32,11 @@ int _printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
+			/* Handles test case 17 - incomplete format specifier*/
+			if (format[i + 1] == '\0')
+				return (-1);
+
+			/* Handles literal percentage %% */
 			if (format[i + 1] == '%')
 			{
 				n += print_percent();
@@ -39,6 +44,7 @@ int _printf(const char *format, ...)
 				continue;
 			}
 
+			/* Matches specifiers */
 			for (j = 0; specifiers[j].specifier != NULL; j++)
 			{
 				if (format[i + 1] == specifiers[j].specifier[0])
@@ -49,6 +55,7 @@ int _printf(const char *format, ...)
 				}
 			}
 
+			/* Handles lone % with no matching specifiers */
 			if (specifiers[j].specifier == NULL)
 				n += print_percent();
 
