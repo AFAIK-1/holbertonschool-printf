@@ -3,8 +3,6 @@
 /**
  * print_char - writes the char in format
  * @args: argument in format
- * @i: count for characters to print in format
- * @n: number of bytes printed
  *
  * Return: 1 byte
  */
@@ -21,8 +19,6 @@ int print_char(va_list *args)
 /**
  * print_string - writes each char in string in format
  * @args: argument in format
- * @i: count for characters to print in format
- * @n: number of bytes printed
  *
  * Return: j number of bytes printed
  */
@@ -57,10 +53,8 @@ void write_digit(int x)
 }
 
 /**
- * int_to_c - prints out digits individually from args
+ * print_digit - prints out digits individually from args
  * @args: argument in format
- * @i: count for characters to print in format
- * @n: number of bytes printed
  *
  * Return: n number of bytes
  */
@@ -105,9 +99,6 @@ int print_digit(va_list *args)
 
 /**
  * print_percent - prints out a percent sign
- * @args: argument in format
- * @i: count for characters to print in format
- * @n: number of bytes printed
  *
  * Return: n number of bytes
  */

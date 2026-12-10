@@ -6,6 +6,13 @@
 #include <stdarg.h>
 #include <limits.h>
 
+/**
+ * struct percent - defines a format specifier and its handler
+ * @specifier: char indicating format specifier
+ * @f: pointer to a function handling conversion
+ *
+ * Description: holds a format specifier and its corresponding function.
+ */
 typedef struct percent
 {
 	char *specifier;
