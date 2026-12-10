@@ -32,13 +32,6 @@ int _printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			if (format[i + 1] == '%')
-			{
-				n += print_percent();
-				i++;
-				continue;
-			}
-
 			for (j = 0; specifiers[j].specifier != NULL; j++)
 			{
 				if (format[i + 1] == specifiers[j].specifier[0])
@@ -49,11 +42,17 @@ int _printf(const char *format, ...)
 				}
 			}
 
-			if (specifiers[j].specifier == NULL)
+			if (format[i + 1] == '%')
 			{
-				write(1, "%", 1);
-				n++;
+				n += print_percent();
+				i++;
 			}
+			else if (specifiers[j].specifier == NULL)
+				n += print_percent();
+
+			else if (format[i + 1] == '\0')
+				return (-1);
+
 		}
 		else
 		{
