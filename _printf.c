@@ -1,8 +1,8 @@
 #include "main.h"
 
 /**
- * _printf - produces output according to a format"
- * @format - string containing layout of output
+ * _printf - produces output according to a string format
+ * @format: string containing layout of output
  *
  * Return: int n amount of char printed
  */
@@ -32,7 +32,7 @@ int _printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			if (format[i+ 1] == '%')
+			if (format[i + 1] == '%')
 			{
 				n += print_percent();
 				i++;
@@ -56,7 +56,6 @@ int _printf(const char *format, ...)
 		}
 	}
 	va_end(args);
-
 	return (n);
 }
 
