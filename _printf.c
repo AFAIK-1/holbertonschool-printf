@@ -50,13 +50,8 @@ int _printf(const char *format, ...)
 			}
 
 			if (specifiers[j].specifier == NULL)
-			{
 				n += print_percent();
-			}
-			else if (format[i + 1] == '\0')
-			{
-				return (-1);
-			}
+
 		}
 		else
 		{
